@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page Session Helper</title>
+    <link rel="stylesheet" href="popup.css">
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body>
+    <header>
+      <span class="eyebrow">LOCAL / BROWSER SESSION</span>
+      <h1>Page Session<br>Helper<span>.</span></h1>
+      <p>Create as yourself. Switch to your Page. Invite.</p>
+    </header>
+
+    <section class="session" aria-label="Browser context">
+      <div class="session-top"><strong id="capture-status" role="status">Checking tab...</strong><button id="reset" type="button">Reset</button></div>
+      <div class="actor">Observed actor <code id="actor">not captured</code></div>
+      <p id="capture-hint">Open Facebook to use its current session.</p>
+      <p class="small" id="template-status"></p>
+      <div class="capture-controls">
+        <button id="start-capture" type="button">Start network capture</button>
+        <button id="stop-capture" type="button" disabled>Stop</button>
+        <button id="show-capture" type="button" disabled>Show capture</button>
+      </div>
+      <p class="small" id="network-capture-status" role="status"></p>
+      <textarea id="network-capture-output" aria-label="Sanitized Facebook request capture" readonly hidden></textarea>
+    </section>
+
+    <nav class="tabs" aria-label="Actions">
+      <button id="tab-create" type="button" aria-pressed="true">01 / Create Page</button>
+      <button id="tab-invite" type="button" aria-pressed="false">02 / Invite admin</button>
+    </nav>
+
+    <main>
+      <form id="create-form">
+        <h2>Start with a Page.</h2>
+        <p class="description">Stay in your personal profile. Create Page sends one request immediately.</p>
+        <label for="page-name">Page name</label>
+        <input id="page-name" name="page-name" maxlength="100" placeholder="Enter a Page name" required>
+        <button id="randomize-name" type="button">Another random name</button>
+        <p class="small" id="name-status" role="status" aria-live="polite"></p>
+        <p class="small">Uses captured category defaults; bundled fallback category ID: <code>1601</code>. No category editor.</p>
+        <button class="primary" id="create-page" type="submit">Create Page</button>
+      </form>
+
+      <form id="invite-form" hidden>
+        <h2>Give someone access.</h2>
+        <p class="description">First switch into your Page in Facebook. Wait for a fresh Page-context request.</p>
+        <label for="page-id">Target Page ID</label>
+        <input id="page-id" name="page-id" inputmode="numeric" pattern="[1-9][0-9]{0,29}" maxlength="30" required autocomplete="off">
+        <label for="recipient-id">Recipient Facebook web user ID</label>
+        <input id="recipient-id" name="recipient-id" inputmode="numeric" pattern="[1-9][0-9]{0,29}" maxlength="30" placeholder="Numeric ID, not profile URL" required autocomplete="off">
+        <p class="warning">Full control lets the recipient manage Page access and settings. Verify their identity. An app-scoped OAuth ID may not work.</p>
+        <button class="primary" id="review-invite" type="submit" disabled>Review full-control invitation</button>
+      </form>
+
+      <section class="review" id="confirmation" aria-label="Confirm invitation" hidden>
+        <h2 id="confirmation-title"></h2>
+        <p id="confirmation-details"></p>
+        <p class="warning" id="confirmation-warning"></p>
+        <div class="button-row"><button id="cancel" type="button">Cancel</button><button id="send" class="primary" type="button">Confirm and send</button></div>
+      </section>
+
+      <section class="result" id="result" role="status" aria-live="polite" hidden>
+        <strong id="result-title"></strong>
+        <p id="result-message"></p>
+        <p class="small" id="result-details"></p>
+        <a id="page-link" target="_blank" rel="noopener noreferrer" hidden>Open returned Page</a>
+        <div id="create-response" hidden>
+          <strong>Creation response</strong>
+          <pre id="create-response-text"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer>Experimental Facebook web mutations. No automatic retries. HTTP 200 alone does not prove success.</footer>
+  </body>
+</html>

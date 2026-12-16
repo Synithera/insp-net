@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+
+.env
+.env.*
+!.env.example
+*.token
+/admin_access_token
+/recipient_access_token
+
+*.curl
+*.cur
+/request
+/invite

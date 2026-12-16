@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Page Session Helper",
+  "description": "Create a Facebook Page, then invite an administrator using your current browser context.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "112",
+  "permissions": ["webRequest", "scripting", "storage", "webNavigation"],
+  "host_permissions": ["https://www.facebook.com/*", "https://randomuser.me/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Page Session Helper",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  }
+}
